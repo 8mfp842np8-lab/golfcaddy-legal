@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>Datenschutzerklärung für die App „SmartCaddie“</h1>
-<p class="stand">Stand: 16. Juli 2026 · Gültig für die iOS- und watchOS-App „SmartCaddie“ (Beta/TestFlight)</p>
+<p class="stand">Stand: 16. Oktober 2026 · Gültig für die iOS- und watchOS-App „SmartCaddie“ (Beta/TestFlight)</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>Rouven Piontek<br>E-Mail: rouven92@gmail.com</p>
@@ -30,15 +30,32 @@ Die App enthält kein Werbe-Tracking, keine Analyse-SDKs von Drittanbietern und 
 keine Daten zu Werbezwecken weiter.</p>
 
 <h2>3. Welche Daten zu welchem Zweck verarbeitet werden</h2>
+<p>Range-Training: Schwungzähler, Schlägerwahl und ausdrücklich als Prototyp gekennzeichnete
+Tempo-Schätzungen bleiben lokal und werden in manuelle sowie automatische JSON-Sicherungen
+aufgenommen. Nach deiner Health-Freigabe zeichnet die Watch ein eigenes Range-Workout auf.
+Nur wenn du „Messdatei speichern“ aktivierst, überträgt sie Sensorachsen und Geräteangaben
+als separate Diagnose-Datei an dein iPhone. Diese Messdateien sind nicht im JSON-Backup
+enthalten; Export und Löschung erfolgen separat unter Range → Messdateien. Gerätesicherungen
+können sie enthalten. Der Range-Verlauf und die Messdateien werden nicht mit Supabase oder
+Community-Posts synchronisiert. Ein Health-Workout und vorhandene Sicherungen bleiben bei
+Löschung des Trainingsverlaufs erhalten und müssen bei Bedarf separat gelöscht werden.</p>
+<p>Grünmessraster: Bewusst importierte Messraster mit Herkunfts- und Nutzungsangaben
+bleiben als separate Dateien auf deinem iPhone. Die App nimmt nur Dateien an, deren
+Angaben lokale Speicherung und Gerätesicherungen erlauben. Gerätesicherungen können
+sie enthalten; JSON-Sicherungen, Supabase-Sync und Community-Posts enthalten sie nicht.
+Unter Daten &amp; Diagnose → Grünmessdateien verwalten kannst du sie löschen und bei
+erlaubtem Export gezielt teilen. Ball- und Fahnenauswahl werden nur für das aktuelle
+Profil verwendet und nicht zur Runde gespeichert. Bereits exportierte Dateien und
+Gerätesicherungen verwaltest du separat.</p>
 <table>
 <tr><th>Daten</th><th>Zweck</th><th>Wo</th><th>Rechtsgrundlage</th></tr>
 <tr><td>Standortdaten (GPS), während der Nutzung</td>
     <td>Distanzen zum Grün/zu Hindernissen, Schlag-Tracking, Loch-Erkennung</td>
     <td>Verarbeitung auf dem Gerät; Speicherung lokal</td>
     <td>Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der App-Funktion)</td></tr>
-<tr><td>Gesundheitsdaten (Workout über Apple Health, nur Watch)</td>
-    <td>Golfrunde als Workout aufzeichnen, Watch-App aktiv halten</td>
-    <td>Ausschließlich in Apple Health auf deinen Geräten; kein Zugriff durch uns</td>
+<tr><td>Gesundheitsdaten (Golf-Workout und Puls über Apple Health)</td>
+    <td>Golfrunde als Workout aufzeichnen, Watch-App aktiv halten; optional Pulsmittelwerte vor und nach automatisch erkannten Vollschlägen zur Runde zuordnen</td>
+    <td>Workout in Apple Health. Mit aktivierter Einstellung „Puls je Schlag speichern“ überträgt die Watch Pulsmittelwerte und Messanzahlen aus je 15 Sekunden vor und nach dem Schlag an dein iPhone. Die App speichert diese abgeleiteten Werte lokal zur Runde, keine Rohpulsreihe. Supabase-Sync und Community-Posts enthalten die Pulswerte nicht. Manuell exportierte und automatische lokale Sicherungen enthalten gespeicherte Pulswerte ebenfalls</td>
     <td>Art. 9 Abs. 2 lit. a DSGVO (Einwilligung über iOS-Freigabedialog)</td></tr>
 <tr><td>Profil (Name, Heimatclub, Geschlecht, DGV-Handicap), Runden, Scores, Schläge inkl. GPS-Positionen, Loch-Notizen, Tee-Ratings</td>
     <td>Optionales Cloud-Backup und Geräte-Synchronisation</td>
@@ -48,6 +65,10 @@ keine Daten zu Werbezwecken weiter.</p>
     <td>Zuordnung deiner Cloud-Daten zu deinem Konto</td>
     <td>Supabase Auth (EU-Frankfurt); Session-Token nur im Geräte-Schlüsselbund</td>
     <td>Art. 6 Abs. 1 lit. b DSGVO</td></tr>
+<tr><td>Push-Token (Gerätekennung, optional)</td>
+    <td>Zustellung von Benachrichtigungen zu Markierungen, Community-Aktivitäten und Duellen</td>
+    <td>Mit deinem Konto verknüpft in Supabase (EU-Frankfurt); Apple Push Notification Service (APNs) erhält das Token und stellt die Nachricht zu. Der Sperrbildschirm zeigt Namen und Aktionen, zum Beispiel „Leonhard hat dich markiert“. Bei Duellen kann auch das Match-Ergebnis erscheinen, etwa „2 auf für dich“. Einzelne Loch-Scores und Platznamen sind nicht enthalten</td>
+    <td>Art. 6 Abs. 1 lit. a DSGVO (freiwillige Einwilligung über den Schalter in der App)</td></tr>
 <tr><td>Koordinaten des Golfplatzes (keine Nutzerkennung)</td>
     <td>Abruf von Platzdaten, Wetter und Geländehöhe</td>
     <td>Anfragen an unser Backend (Supabase, EU), OpenStreetMap/Overpass, Open-Meteo</td>
@@ -94,6 +115,13 @@ Datenschutzbestimmungen. Eine Übermittlung in Drittländer außerhalb der EU fi
 nicht statt.</p>
 
 <h2>5. Speicherdauer</h2>
+<p><strong>Lokale Pulsanalysen und Sicherungen:</strong> Ausschalten von „Puls je Schlag speichern“ stoppt neue Zuordnungen, entfernt aber keine bereits gespeicherten Werte.
+Beim Löschen einer Runde werden ihre Analysen aus der aktiven App-Datenbank entfernt.
+Vorhandene Sicherungsdateien und das Workout in Apple Health bleiben bestehen.
+Automatische lokale Sicherungen verbleiben im App-Speicher; bei neuen Sicherungen
+werden die ältesten Dateien entfernt, sodass die vier neuesten bleiben.
+Manuell exportierte Dateien verwaltest und löschst du selbst, auch wenn du sie an einem anderen Speicherort abgelegt oder geteilt hast.
+Health-Workouts kannst du separat in Apple Health löschen.</p>
 <p>Lokale Daten verbleiben auf deinem Gerät, bis du sie oder die App löschst. Cloud-Daten
 speichern wir, bis du sie löschst — die Löschung von Cloud-Daten <em>und</em> Cloud-Konto
 ist direkt in der App möglich (Profil → „Cloud-Daten &amp; Cloud-Konto löschen“) und wirkt
@@ -107,7 +135,11 @@ entfernt. Einzelne Posts kannst du unabhängig davon zurückziehen. Erledigte od
 Moderationsmeldungen werden nach spätestens 90 Tagen, offene Meldungen nach spätestens
 365 Tagen gelöscht; entfällt das Meldeziel, wird die Meldung sofort entfernt. Optionale
 Beta-Nutzungsereignisse werden nach spätestens 90 Tagen, technische Drossel-Schlüssel nach
-spätestens zwei Tagen gelöscht.</p>
+spätestens zwei Tagen gelöscht. Push-Tokens speichern wir bis zur Abmeldung, bis du
+Benachrichtigungen ausschaltest, APNs das Token als ungültig meldet (HTTP 410) oder du dein
+Konto löschst. Eine Abmeldung ohne Netz kann den serverseitigen Eintrag vorübergehend
+zurücklassen; ein späterer Geräte-Claim bindet ihn an das dann aktuelle Konto und die
+serverseitige Ungültigkeitsbereinigung entfernt nicht mehr gültige Tokens.</p>
 
 <h2>6. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
