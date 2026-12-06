@@ -16,7 +16,7 @@
 </head>
 <body>
 <h1>Datenschutzerklärung für die App „SmartCaddie“</h1>
-<p class="stand">Stand: 22. Oktober 2026 · Gültig für die iOS- und watchOS-App „SmartCaddie“ (Beta/TestFlight)</p>
+<p class="stand">Stand: 6. Dezember 2026 · Gültig für die iOS- und watchOS-App „SmartCaddie“ (Beta/TestFlight)</p>
 
 <h2>1. Verantwortlicher</h2>
 <p>Rouven Piontek<br>E-Mail: rouven92@gmail.com</p>
@@ -34,7 +34,8 @@ keine Daten zu Werbezwecken weiter.</p>
 Tempo-Schätzungen bleiben lokal und werden in manuelle sowie automatische JSON-Sicherungen
 aufgenommen. Nach deiner Health-Freigabe zeichnet die Watch ein eigenes Range-Workout auf.
 Nur wenn du „Messdatei speichern“ aktivierst, überträgt sie Sensorachsen und Geräteangaben
-als separate Diagnose-Datei an dein iPhone. Diese Messdateien sind nicht im JSON-Backup
+als separate Diagnose-Datei an dein iPhone. Unterstützte Watches ergänzen dabei einen schnelleren
+Beschleunigungsstrom für die lokale Prüfung möglicher Kontaktmomente. Diese Messdateien sind nicht im JSON-Backup
 enthalten; Export und Löschung erfolgen separat unter Range → Messdateien. Gerätesicherungen
 können sie enthalten. Der Range-Verlauf und die Messdateien werden nicht mit Supabase oder
 Community-Posts synchronisiert. Ein Health-Workout und vorhandene Sicherungen bleiben bei
@@ -50,7 +51,8 @@ Gerätesicherungen verwaltest du separat.</p>
 <p>Schwungvideos: Die Kamera wird erst nach deinem bewussten Öffnen der Aufnahme und
 deiner Kamerafreigabe verwendet, ohne Mikrofon. Aufgenommene oder von dir importierte
 Videos sowie erkannte Körperpunkte und Schlägerkopfspuren werden ausschließlich auf
-deinem iPhone verarbeitet und gespeichert. Deine Videonotizen, Favoriten, eigenen
+deinem iPhone verarbeitet und gespeichert. Kalibrierpunkte, Referenzmaße, Aufnahmeparameter,
+lokale Startmessungen und Flugmodell-Eingaben sowie deine Videonotizen, Favoriten, eigenen
 Ballangaben, Übungsmarkierungen, Trainingsschwerpunkte, selbst bewerteten Kontrollblöcke
 und manuelle Watch-Zuordnung werden ebenfalls lokal
 beim Video gespeichert. Es erfolgt kein Upload zur Schwunganalyse;
@@ -60,6 +62,11 @@ unter Range → Video-Mediathek einzeln löschen oder das Originalvideo ausdrüc
 teilen. Beim Löschen eines Range-Trainings bleiben die separat verwalteten Videos
 in der Mediathek erhalten. Die ursprüngliche Watch-Messdatei wird separat unter
 Range → Messdateien verwaltet; exportierte Kopien verwaltest du selbst.</p>
+<p>Schwungmarker und übertragene Messwerte bleiben beim Video auf dem iPhone.
+Nach der Freigabe in der geöffneten Kamera kann deine gekoppelte Apple Watch
+eine Aufnahme anstoßen und deren Speicherstatus abrufen. Eine kommentierte
+Zeitlupe wird lokal als Kopie erstellt. Beim Teilen wählst du das Ziel im
+iOS-Teilendialog.</p>
 <table>
 <tr><th>Daten</th><th>Zweck</th><th>Wo</th><th>Rechtsgrundlage</th></tr>
 <tr><td>Standortdaten (GPS), während der Nutzung</td>
@@ -82,6 +89,14 @@ Range → Messdateien verwaltet; exportierte Kopien verwaltest du selbst.</p>
     <td>Zustellung von Benachrichtigungen zu Markierungen, Community-Aktivitäten und Duellen</td>
     <td>Mit deinem Konto verknüpft in Supabase (EU-Frankfurt); Apple Push Notification Service (APNs) erhält das Token und stellt die Nachricht zu. Der Sperrbildschirm zeigt Namen und Aktionen, zum Beispiel „Leonhard hat dich markiert“. Bei Duellen kann auch das Match-Ergebnis erscheinen, etwa „2 auf für dich“. Einzelne Loch-Scores und Platznamen sind nicht enthalten</td>
     <td>Art. 6 Abs. 1 lit. a DSGVO (freiwillige Einwilligung über den Schalter in der App)</td></tr>
+<tr><td>„Caddie fragen“ (optional): deine Freitext-Frage (höchstens 300 Zeichen) und aggregierte Golfzahlen — Distanz zum Grün, Par des Lochs, deine Schläger mit Metern, auf Wunsch Wind, Lage und Höhenunterschied. An Anthropic nicht übermittelt werden Standort/GPS, Namen, Konto-Kennung, Platzname, Garmin- oder Gesundheitsdaten. Erkennbare Koordinatenangaben (Dezimalgrad, Grad/Minuten/Sekunden), E-Mail-Adressen und lange Ziffernfolgen in deiner Frage entfernen wir automatisch, bevor sie an Anthropic geht. Dieser Filter erkennt nicht jede Schreibweise und keine Namen; bitte gib deshalb keine Namen oder Standortangaben in die Frage ein</td>
+    <td>Schlägerempfehlung mit kurzer Begründung durch das KI-Modell Claude</td>
+    <td>Die Frage läuft über unsere Edge Function (Supabase, EU-Frankfurt) an Anthropic (USA). In Supabase speichern wir je Frage nur deine Konto-Kennung (für das Tageslimit von 20 Fragen; nach 90 Tagen entfernt), Bereich, Modell, Tokenzahlen, Kosten, Zeitpunkt und eine technische Anfrage-ID für das Budget — nicht die Frage und nicht die Antwort</td>
+    <td>Art. 6 Abs. 1 lit. a DSGVO (freiwillige Einwilligung über den Schalter „Claude-Auswertungen“; Widerruf jederzeit durch Ausschalten, wirkt sofort für künftige Fragen)</td></tr>
+<tr><td>„Rückblick“ nach der Runde (optional, auf Knopfdruck): je gespieltem Loch Lochnummer, Par, Schläge, Putts, Fairway getroffen und Grün in Regulation sowie deine Schläger mit Metern. Nicht übermittelt werden Platzname, Datum und Uhrzeit, Mitspieler, Standort/GPS, Garmin- oder Gesundheitsdaten. Deine Konto-Kennung und Namen von Personen gehen nicht an Anthropic. Schlägernamen werden so übermittelt, wie du sie angelegt hast; bitte verwende dafür keine Personennamen</td>
+    <td>Drei Beobachtungen und ein Trainingsfokus zur Runde durch das KI-Modell Claude</td>
+    <td>Wie bei „Caddie fragen“ über unsere Edge Function an Anthropic (USA); in Supabase speichern wir je Rückblick dieselben Kostenzeilen: deine Konto-Kennung (für das Tageslimit; nach 90 Tagen entfernt), Bereich, Modell, Tokenzahlen, Kosten, Zeitpunkt und Anfrage-ID — nicht die Lochwerte und nicht den Rückblick. Das Tageslimit von 20 Anfragen gilt für „Caddie fragen“ und Rückblick zusammen. Den Rückblick speichert nur die App auf deinem Gerät; löschst du die Runde, wird er mit gelöscht</td>
+    <td>Art. 6 Abs. 1 lit. a DSGVO (dieselbe Einwilligung „Claude-Auswertungen“; Widerruf jederzeit durch Ausschalten)</td></tr>
 <tr><td>Koordinaten des Golfplatzes (keine Nutzerkennung)</td>
     <td>Abruf von Platzdaten, Wetter und Geländehöhe</td>
     <td>Anfragen an unser Backend (Supabase, EU), OpenStreetMap/Overpass, Open-Meteo</td>
@@ -124,8 +139,18 @@ als Auftragsverarbeiter (Art. 28 DSGVO, Data Processing Agreement). Die Daten li
 Region EU-Frankfurt. <strong>OpenStreetMap/Overpass</strong> und <strong>Open-Meteo</strong>
 erhalten ausschließlich Platz-Koordinaten ohne Personenbezug. <strong>Apple</strong> verarbeitet
 Daten im Rahmen von TestFlight, „Sign in with Apple“ und Apple Health nach eigenen
-Datenschutzbestimmungen. Eine Übermittlung in Drittländer außerhalb der EU findet durch uns
-nicht statt.</p>
+Datenschutzbestimmungen.</p>
+<p><strong>Anthropic PBC</strong> (USA) erhält nur, wenn du „Claude-Auswertungen“ eingeschaltet
+hast und „Caddie fragen“ oder den „Rückblick“ nutzt, deine Frage bzw. die oben genannten
+Golfzahlen, um die Schlägerempfehlung oder den Rückblick zu erzeugen. Anthropic erhält keine Konto-ID, keinen Namen und keinen
+Standort. Anthropic verarbeitet die Daten als Auftragsverarbeiter, nutzt sie nach seinen
+kommerziellen Bedingungen nicht zum Training seiner Modelle, gibt sie nicht für eigene Zwecke
+weiter und löscht API-Eingaben und -Ausgaben nach der dort genannten begrenzten Aufbewahrungsfrist.
+Diese Übermittlung in ein Drittland außerhalb der EU
+erfolgt auf Grundlage deiner Einwilligung und der EU-Standardvertragsklauseln
+(Art. 46 Abs. 2 lit. c DSGVO) aus Anthropics Auftragsverarbeitungsvereinbarung. Ausschalten
+des Schalters beendet die Übermittlung sofort. Ansonsten findet eine Übermittlung in
+Drittländer außerhalb der EU durch uns nicht statt.</p>
 
 <h2>5. Speicherdauer</h2>
 <p><strong>Lokale Pulsanalysen und Sicherungen:</strong> Ausschalten von „Puls je Schlag speichern“ stoppt neue Zuordnungen, entfernt aber keine bereits gespeicherten Werte.
@@ -152,7 +177,12 @@ spätestens zwei Tagen gelöscht. Push-Tokens speichern wir bis zur Abmeldung, b
 Benachrichtigungen ausschaltest, APNs das Token als ungültig meldet (HTTP 410) oder du dein
 Konto löschst. Eine Abmeldung ohne Netz kann den serverseitigen Eintrag vorübergehend
 zurücklassen; ein späterer Geräte-Claim bindet ihn an das dann aktuelle Konto und die
-serverseitige Ungültigkeitsbereinigung entfernt nicht mehr gültige Tokens.</p>
+serverseitige Ungültigkeitsbereinigung entfernt nicht mehr gültige Tokens.
+Für „Caddie fragen“ und den „Rückblick“ speichern wir auf unseren Servern keine Fragen, Lochwerte, Antworten oder Rückblicke; einen erstellten Rückblick speichert nur die App auf deinem Gerät, bis du die Runde löschst. Die Kostenzeilen (Bereich,
+Modell, Tokenzahlen, Kosten, Zeitpunkt) verlieren nach 90 Tagen den Bezug zu deinem Konto
+und werden nach spätestens 400 Tagen gelöscht; löschst du dein Konto, wird der Kontobezug
+sofort entfernt, die anonymen Kostenzahlen bleiben für die Budgetabrechnung bis zu diesen
+Fristen erhalten.</p>
 
 <h2>6. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17),
